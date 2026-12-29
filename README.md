@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | _(none yet)_ | | |
 
-## Install
+## install
 
 Clone the repo, then drop the skill directories into your agent's skills
 location:
