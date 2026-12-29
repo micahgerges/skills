@@ -1,37 +1,45 @@
 # skills
 
-My hand-written opencode skills. Every skill here is something I chose to
-write — vendor/community skills live in `opencode/skills-vendors/` and are
-**disabled by default** (commented out in `opencode/config/opencode.json`).
+The agent skills I use every day, cleaned up so anyone can use them. They work
+with Claude Code, Cursor, opencode, and anything else that reads `SKILL.md`.
 
-## Conventions
+**Status: skeleton.** The first skills land here one at a time. `_template/`
+is the starting point for a new one.
 
-- One skill per directory: `<skill-id>/SKILL.md`. The directory name IS the
-  skill ID (lowercase-kebab, what you type after `@`).
-- The `description:` frontmatter is the only thing the model sees when
-  deciding to load a skill — write it like you mean it.
-- Optional `opencode/autoinvoke: false` in frontmatter = manual-only
-  (loadable via `@<id>`, never self-triggered by the model).
-- Supporting files live beside `SKILL.md`: `scripts/`, `references/`.
-- Keep the body imperative and short — it's loaded verbatim into context.
-- Promotion rule: anything in here that turns out to be a *rule I always
-  want enforced* graduates into the global AGENTS.md and gets deleted from
-  here.
+## Install
 
-## Structure
+Clone the repo, then drop the skill directories into your agent's skills
+location:
 
-```
-skills/
-├── _template/          # copy me to start a new skill
-│   └── SKILL.md
-└── <skill-id>/
-    ├── SKILL.md
-    ├── scripts/        # optional
-    └── references/     # optional
+```sh
+git clone https://github.com/micahgerges/skills.git
 ```
 
-## Wiring
+| Agent | Where skills live |
+| --- | --- |
+| Claude Code | `~/.claude/skills/` (global) or `.claude/skills/` (project) |
+| Cursor | `.cursor/skills/` |
+| opencode | a `skills` source in config, or `.opencode/skills/` (project) |
+| Anything else | `.agents/skills/` — the portable convention |
 
-Cloned on the server at `/homelab/opencode/skills/` and registered as the
-LAST entry in the `skills` array of `opencode/config/opencode.json` —
-last-wins precedence, so these outrank any vendor skill with a colliding ID.
+## Skills
+
+| Skill | Say | What it does |
+| --- | --- | --- |
+| _(none yet)_ | | |
+
+## How a skill works
+
+A skill is `<skill-id>/SKILL.md` — a `name`, a `description` (the only thing
+the agent reads before deciding to load it), and a body of steps it follows
+once loaded. Supporting files (`scripts/`, `references/`) live beside
+`SKILL.md`. `_template/SKILL.md` shows the shape.
+
+Skills are deliberately plain markdown: no harness-specific config, no
+dependencies, no service. Copy the directory, and the skill works.
+
+## Make them yours
+
+These are starting points. Edit them. Put personal settings — your models,
+your paths, your rules — in your agent's own instruction file, not in the
+skills, so the skills stay clean and portable.
